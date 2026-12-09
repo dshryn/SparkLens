@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sparklens"
-version = "0.2.0"
+version = "0.2.1"
 description = "Spark Physical Plan Analyzer and Visualizer"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -27,6 +27,17 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = [
+    "ai", "ai.*",
+    "analyzer", "analyzer.*",
+    "cli", "cli.*",
+    "dashboard", "dashboard.*",
+    "models", "models.*",
+    "report", "report.*",
+    "rules", "rules.*",
+    "services", "services.*",
+    "visualization", "visualization.*",
+]
 
 [tool.poetry]
 packages = [

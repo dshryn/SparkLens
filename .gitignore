@@ -43,3 +43,8 @@ dag.png
 !evaluation/eval_validation.csv
 evaluation/eval_plans/
 evaluation/review_snapshots/
+
+# Build output
+build/
+dist/
+*.egg-info/

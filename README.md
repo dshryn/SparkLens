@@ -8,7 +8,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-0.1.1-6366f1?style=flat-square)](#version)
+[![Version](https://img.shields.io/badge/version-0.2.1-6366f1?style=flat-square)](#version)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#installation)
 [![Google Gemini](https://img.shields.io/badge/AI-Google_Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](#ai-setup)
 
@@ -323,7 +323,7 @@ pytest
 
 ## Current Capabilities
 
-**Current release: `v0.1.1`**
+**Current release: `v0.2.1`**
 
 - Spark Physical Plan Parsing
 - Execution DAG Construction
@@ -362,7 +362,7 @@ pytest
 
 | Property | Value |
 |:---|:---|
-| Current Release | `v0.1.1` |
+| Current Release | `v0.2.1` |
 
 ---
 
