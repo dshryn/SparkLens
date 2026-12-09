@@ -1,6 +1,6 @@
 # SparkLens Evaluation
 
-Internal evaluation harness for the SparkLens rule engine. It is not part of the published `sparklens` package.
+Internal evaluation harness for the SparkLens rule engine. It is not needed to use SparkLens.
 
 SparkLens findings are scored against a fixed ground-truth dataset. The evaluation runs fully offline (no API calls, no model downloads) and is deterministic: the same inputs always give the same numbers.
 
@@ -49,22 +49,33 @@ It also checks invariance (reordering, duplicating or re-spacing findings never 
 
 ## Results
 
-Frozen baseline (`eval_baseline.json`), rule engine `c7daf3c`, 4 Oct 2026:
+Frozen baseline (`eval_baseline.json`), 12 Oct 2026, after the rule-engine tuning merged in PR #3 (`8781681`):
 
 | Metric | Value |
 |---|---|
-| SparkLens precision / recall / F1 | 0.637 / 0.478 / 0.546 |
-| SparkLens final score (F0.5) | **0.597** |
+| SparkLens precision / recall / F1 | 0.948 / 0.699 / 0.805 |
+| SparkLens final score (F0.5) | **0.885** |
+| Claims: expected / predicted / false positives / false negatives | 316 / 521 / 27 / 95 |
 | Evaluator accuracy, 1,377 known-answer cases | **92.2%** (dev split 94.4%, test split 90.2%) |
 | Evaluator false accepts / false rejects | 11.5% / 3.5% |
-| Invariance checks / bounds | 200 of 200 / pass |
+| Invariance checks / bounds | 200 of 200 / pass (scored against another plan's output: 0.386) |
 
-After the rule-engine update merged in PR #1 (`c508977`, 5 Oct 2026), the same evaluator measures precision 0.651, recall 0.611, F1 0.630 and **F0.5 0.643** (+0.045). The estimated stage count is now correct in 49 of 50 plans. The baseline will be refreshed after the evaluator fix below.
+Score history, with the same evaluator and ground truth:
+
+| Rule engine | Precision | Recall | F0.5 |
+|---|---|---|---|
+| Before the improvements (`c7daf3c`, 4 Oct 2026) | 0.637 | 0.478 | 0.597 |
+| PR #1 (`c508977`, 5 Oct 2026) | 0.651 | 0.611 | 0.643 |
+| PR #3 (`8781681`, 12 Oct 2026) | 0.948 | 0.699 | **0.885** |
+
+The rules were tuned on these same 50 plans with this evaluator in the loop, so 0.885 is an in-sample score. A fresh, unseen test set is planned.
 
 Known limitations:
 
-* Claims that use the same words with swapped roles ("orders is broadcast, customers is shuffled" vs the reverse) are not yet told apart.
-* The number check requires every number in a SparkLens claim to appear in the ground truth. So "3 stages from 2 shuffle Exchange operators" is rejected when the ground truth only says "3 stages", even when the stage count is right. This under-scores the current engine; a fix is planned.
+* Claims that use the same words with swapped roles ("orders is broadcast, customers is shuffled" vs the reverse) are not yet told apart: only 15% of the role-swap cases are rejected.
+* Every number in a SparkLens claim must appear in the ground-truth claim it is matched with. A correct claim that adds a number the ground truth does not state (for example a partition count) is therefore scored as unsupported.
+* Some wordings are not yet linked to their Spark concept, for example the plural "broadcast hash joins", or "first locally, then globally" for a two-phase aggregation.
+* Each claim is matched on its own, so a claim that is supported only by two ground-truth sentences together is scored as unsupported.
 
 ## Running the evaluation
 
